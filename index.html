@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Carros | Firebase + OWASP</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- VISTA 1 y 2: LOGIN / REGISTRO -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Iniciar Sesión</button>
+        <button id="tab-register" class="tab" type="button">Registrarse</button>
+      </div>
+
+      <h1 id="auth-title">Bienvenido al Catálogo</h1>
+      <p id="auth-subtitle" class="muted">Inicia sesión para gestionar tus vehículos.</p>
+
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" placeholder="correo@ejemplo.com" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña (mín. 6 caracteres)</label>
+          <input id="password" type="password" placeholder="••••••••" minlength="6" required autocomplete="current-password" />
+        </div>
+
+        <button id="auth-submit" class="btn primary full" type="submit">Entrar</button>
+      </form>
+
+      <p id="auth-message" class="message" role="alert"></p>
+    </section>
+
+    <!-- VISTA 3: PANTALLA PRINCIPAL (CATÁLOGO DE CARROS) -->
+    <section id="app-section" class="hidden">
+      <header class="topbar card">
+        <div>
+          <h1>Catálogo de Carros</h1>
+          <p class="muted">Usuario: <span id="user-email"></span></p>
+        </div>
+        <button id="logout-btn" class="btn danger" type="button">Cerrar sesión</button>
+      </header>
+
+      <section class="card form-card">
+        <h2 id="car-form-title">Agregar vehículo</h2>
+        <form id="car-form">
+          <input type="hidden" id="car-id" />
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="marca">Marca</label>
+              <input id="marca" type="text" placeholder="Ej. Honda" maxlength="40" required />
+            </div>
+            <div class="field">
+              <label for="modelo">Modelo</label>
+              <input id="modelo" type="text" placeholder="Ej. Civic EX" maxlength="40" required />
+            </div>
+            <div class="field">
+              <label for="anio">Año</label>
+              <input id="anio" type="number" placeholder="Ej. 2004" min="1900" max="2030" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="transmision">Transmisión</label>
+              <select id="transmision" required>
+                <option value="Manual">Manual</option>
+                <option value="Automática">Automática</option>
+                <option value="CVT">CVT</option>
+                <option value="DCT">DCT</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="notas">Notas / Estado</label>
+              <input id="notas" type="text" placeholder="Ej. Servicio recién hecho" maxlength="120" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="car-submit" class="btn primary" type="submit">Guardar carro</button>
+            <button id="car-cancel" class="btn secondary hidden" type="button">Cancelar edición</button>
+          </div>
+        </form>
+        <p id="app-message" class="message"></p>
+      </section>
+
+      <section>
+        <h2>Mis vehículos registrados</h2>
+        <div id="cars-list" class="cars-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
